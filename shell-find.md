@@ -19,6 +19,16 @@ find . -type f -mtime -1     # changed in the last 24 hours
 find . -type f -size +1024k  # larger than 1 MiB
 ```
 
+## Use the files you found
+
+```bash
+find . -name '*.md' -exec wc -l {} +     # count the lines in each match
+find . -type f -name '*.md' | wc -l      # how many files match
+find . -path ./.git -prune -o -type f -print   # list files, skipping .git
+```
+
+`{} +` hands the file names to the command, and names with spaces stay whole.
+
 ## Find text inside files
 
 ```bash
